@@ -1,0 +1,437 @@
+/* ========================================
+   Weird Orbit Dhikr Counter
+   Design: AMOLED Black + Emerald Green
+   ======================================== */
+
+/* --- Design Tokens --- */
+:root {
+  --bg:          #000000;
+  --surface:     #0a0f0a;
+  --emerald:     #00C853;
+  --emerald-dim: #00a344;
+  --emerald-glow: rgba(0, 200, 83, 0.35);
+  --emerald-deep: rgba(0, 200, 83, 0.12);
+  --white:       #ffffff;
+  --white-60:    rgba(255, 255, 255, 0.6);
+  --white-30:    rgba(255, 255, 255, 0.3);
+  --white-10:    rgba(255, 255, 255, 0.08);
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  --safe-top:    env(safe-area-inset-top, 20px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- App Container --- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+  padding: calc(var(--safe-top) + 12px) 20px var(--safe-bottom);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TOP BAR: Count + Reset
+   ======================================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+}
+
+/* --- Count Area --- */
+.count-area {
+  flex: 1;
+}
+
+.count-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#count-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(56px, 14vw, 88px);
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--white);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+  transition: transform 0.08s ease;
+}
+
+#count-number.bump {
+  transform: scale(1.06);
+}
+
+.plus-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--bg);
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 0 12px var(--emerald-glow);
+  margin-top: 4px;
+}
+
+.count-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--white-60);
+  margin-top: 4px;
+}
+
+/* --- Reset Area --- */
+.reset-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.reset-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2.5px solid var(--emerald);
+  background: var(--emerald-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.reset-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--emerald);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.reset-btn:active::after {
+  opacity: 0.2;
+}
+
+.reset-btn:active {
+  transform: scale(0.9);
+}
+
+.reset-icon {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--emerald);
+  z-index: 1;
+}
+
+.reset-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-align: center;
+  color: var(--white-60);
+  line-height: 1.3;
+}
+
+/* ========================================
+   CENTER: Big Counter Button
+   ======================================== */
+.center-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.counter-btn {
+  position: relative;
+  width: clamp(160px, 42vw, 200px);
+  height: clamp(160px, 42vw, 200px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #1aff7a 0%, var(--emerald) 35%, #00792f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 40px var(--emerald-glow),
+    0 0 80px rgba(0, 200, 83, 0.15),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 2px 8px rgba(255, 255, 255, 0.15);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.counter-btn:active {
+  transform: scale(0.93);
+  box-shadow:
+    0 0 20px var(--emerald-glow),
+    0 0 50px rgba(0, 200, 83, 0.1),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 4px rgba(255, 255, 255, 0.1);
+}
+
+.counter-btn__glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--emerald-glow) 0%, transparent 70%);
+  opacity: 0.5;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.counter-btn__text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 6vw, 28px);
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  line-height: 1.2;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(1.08); }
+}
+
+/* Ripple effect on tap */
+.counter-btn .ripple {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+  opacity: 0;
+  animation: ripple-out 0.4s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-out {
+  0%   { opacity: 0.6; transform: scale(0.6); }
+  100% { opacity: 0;   transform: scale(1.3); }
+}
+
+/* ========================================
+   BOTTOM: History
+   ======================================== */
+.history-section {
+  flex-shrink: 0;
+  max-height: 35%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+}
+
+.history-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--white-10) transparent;
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.history-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--white-10);
+  border-radius: 4px;
+}
+
+.history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--white-10);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--white-60);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: slide-in 0.3s ease-out;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item__count {
+  color: var(--white);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.history-item__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--emerald);
+  flex-shrink: 0;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.history-empty {
+  color: var(--white-30);
+  font-size: 13px;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+/* ========================================
+   MODAL: Reset Confirmation
+   ======================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fade-in 0.2s ease;
+  padding: 24px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: #111;
+  border: 1px solid var(--white-10);
+  border-radius: 20px;
+  padding: 28px 24px 20px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  animation: modal-pop 0.25s ease-out;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.modal__body {
+  font-size: 14px;
+  color: var(--white-60);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal__btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.modal__btn--cancel {
+  background: var(--white-10);
+  color: var(--white-60);
+}
+
+.modal__btn--cancel:active {
+  background: var(--white-30);
+}
+
+.modal__btn--confirm {
+  background: var(--emerald);
+  color: var(--bg);
+}
+
+.modal__btn--confirm:active {
+  background: var(--emerald-dim);
+  transform: scale(0.96);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
