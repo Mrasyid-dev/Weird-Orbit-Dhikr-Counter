@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Weird Orbit Dhikr Counter — Digital tasbih counter for daily zikir tracking.">
+  <title>Dhikr Counter</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== TOP SECTION: Count + Reset ===== -->
+    <header class="top-bar">
+      <div class="count-area">
+        <div class="count-display">
+          <span id="count-number">0</span>
+          <button class="plus-badge" aria-label="Increment hint">+</button>
+        </div>
+        <p class="count-label">JUMLAH CONTER</p>
+      </div>
+
+      <div class="reset-area">
+        <button id="btn-reset" class="reset-btn" aria-label="Stop and reset daily counter">
+          <span class="reset-icon">0</span>
+        </button>
+        <p class="reset-label">STOP / RESET<br>HARIAN</p>
+      </div>
+    </header>
+
+    <!-- ===== CENTER: Big Tap Button ===== -->
+    <main class="center-section">
+      <button id="btn-counter" class="counter-btn" aria-label="Tap to count dhikr">
+        <span class="counter-btn__glow"></span>
+        <span class="counter-btn__text">CONTER<br>(TAP)</span>
+      </button>
+    </main>
+
+    <!-- ===== BOTTOM: History ===== -->
+    <section class="history-section">
+      <h2 class="history-title">HISTORY CONTER</h2>
+      <ul id="history-list" class="history-list">
+        <!-- populated by JS -->
+      </ul>
+      <p id="history-empty" class="history-empty">Belum ada riwayat zikir.</p>
+    </section>
+
+  </div>
+
+  <!-- ===== Confirmation Modal ===== -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal">
+      <p class="modal__title">Simpan & Reset?</p>
+      <p class="modal__body">Sesi zikir saat ini (<span id="modal-count">0</span>) akan disimpan ke riwayat dan counter direset ke 0.</p>
+      <div class="modal__actions">
+        <button id="modal-cancel" class="modal__btn modal__btn--cancel">Batal</button>
+        <button id="modal-confirm" class="modal__btn modal__btn--confirm">Simpan & Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
